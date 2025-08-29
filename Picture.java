@@ -16,6 +16,7 @@ public class Picture
     private Triangle roof;
     private Circle sun;
     private Circle sun2;
+    private Person walker;
     private boolean drawn;
 
     /**
@@ -27,6 +28,7 @@ public class Picture
         window = new Square();
         roof = new Triangle();  
         sun = new Circle();
+        walker = new Person();
         drawn = false;
     }
 
@@ -57,6 +59,9 @@ public class Picture
             sun.moveVertical(-40);
             sun.changeSize(80);
             sun.makeVisible();
+            
+            walker.moveHorizontal(300);
+            walker.makeVisible();
             drawn = true;
         }
     }
@@ -82,12 +87,13 @@ public class Picture
         roof.changeColor("green");
         sun.changeColor("yellow");
     }
-    /** Sets the Sun **/
+    /** Sets the Sun  + Walker**/
     public void sunset(){
     
-        sun.slowMoveVertical(100);
+        sun.slowMoveVertical(175);
         sun.changeColor("red");
-        sun.slowMoveVertical(200);
+        sun.slowMoveVertical(125);
+        walker.slowMoveHorizontal(-360);
     }
     
 }
